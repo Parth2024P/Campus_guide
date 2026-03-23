@@ -59,3 +59,12 @@
 .nav_links:hover a {
   color: #333;
 }
+
+.nav_links .active, .nav_links a.active {
+  font-weight: 600;
+  color: #00ffea;
+}
+
+.nav_links a.active {
+  color: #00ffea;
+}

@@ -1,13 +1,41 @@
 import './Navbar.css'
+import { NavLink } from 'react-router-dom'
 
 function Navbar() {
   return (
     <div className="navbar-container">
       <nav className="navbar">
         <ul className="navbar-links">
-          <div className='nav_links'><li><a href="/">Home</a></li></div>
-          <div className='nav_links'><li><a href="/about">About</a></li></div>
-          <div className='nav_links'><li><a href="/contact">Contact</a></li></div>
+          <li className='nav_links'>
+            <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
+              Home
+            </NavLink>
+          </li>
+          <li className='nav_links'>
+            <NavLink to="/about" className={({ isActive }) => (isActive ? 'active' : '')}>
+              About
+            </NavLink>
+          </li>
+          <li className='nav_links'>
+            <NavLink to="/events" className={({ isActive }) => (isActive ? 'active' : '')}>
+              Events
+            </NavLink>
+          </li>
+          <li className='nav_links'>
+            <NavLink to="/food" className={({ isActive }) => (isActive ? 'active' : '')}>
+              Food
+            </NavLink>
+          </li>
+          <li className='nav_links'>
+            <NavLink to="/collab" className={({ isActive }) => (isActive ? 'active' : '')}>
+              Collab
+            </NavLink>
+          </li>
+          <li className='nav_links'>
+            <NavLink to="/contact" className={({ isActive }) => (isActive ? 'active' : '')}>
+              Contact
+            </NavLink>
+          </li>
         </ul>
       </nav>
     </div>
