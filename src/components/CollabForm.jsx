@@ -1,6 +1,14 @@
 import { useState } from 'react'
 
-export default function CollabForm({ onSubmit }) {
+/**
+ * CollabForm Component - Form Component receiving props callbacks
+ * 
+ * PROPS RECEIVED:
+ * @param {Object} props - Component props object
+ * @param {Function} props.onSubmit - Props: Callback function called when form is submitted
+ */
+export default function CollabForm(props) {
+  // STATE: Form data state
   const [form, setForm] = useState({
     title: '',
     description: '',
@@ -9,8 +17,13 @@ export default function CollabForm({ onSubmit }) {
     contact: '',
     type: 'Project',
   })
+  
+  // STATE: Validation errors state
   const [errors, setErrors] = useState({})
+  
+  // STATE: Success message state
   const [success, setSuccess] = useState(false)
+
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
@@ -31,7 +44,10 @@ export default function CollabForm({ onSubmit }) {
       return
     }
 
-    onSubmit(form)
+    
+    props.onSubmit(form)
+    
+    // Reset form after successful submission
     setForm({ title: '', description: '', skills: '', teamSize: '', contact: '', type: 'Project' })
     setSuccess(true)
     setTimeout(() => setSuccess(false), 2200)

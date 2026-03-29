@@ -1,3 +1,17 @@
+/**
+ * HeroSection Component - Search Bar Component receiving props
+ * 
+ * PROPS RECEIVED from parent (Events component):
+ * @param {Object} props - Component props object
+ * @param {string} props.searchQuery - Props: Current search query value from parent state
+ * @param {Function} props.setSearchQuery - Props: Function to update search query in parent
+ * 
+ * This component demonstrates:
+ * - Props destructuring: extracting props.searchQuery and props.setSearchQuery
+ * - Props usage: Using props.searchQuery to display current value
+ * - Props callback: Calling props.setSearchQuery() to update parent state
+ * - Two-way data binding via props: Child reads from props.searchQuery and calls props.setSearchQuery
+ */
 export default function HeroSection({ searchQuery, setSearchQuery }) {
   return (
     <header className="hero">
@@ -17,10 +31,14 @@ export default function HeroSection({ searchQuery, setSearchQuery }) {
           className="event-search"
             type="text"
             placeholder="Search events, clubs, departments..."
+            /* PROPS USAGE: Reading from props.searchQuery (current search value) */
             value={searchQuery}
+            /* PROPS CALLBACK: Calling props.setSearchQuery to update parent state */
             onChange={(e) => setSearchQuery(e.target.value)}
           />
+          {/* PROPS USAGE: Using props.searchQuery to conditionally show clear button */}
           {searchQuery && (
+            /* PROPS CALLBACK: Calling props.setSearchQuery("") to clear search in parent */
             <button className="search-clear" onClick={() => setSearchQuery("")}>✕</button>
           )}
         </div>

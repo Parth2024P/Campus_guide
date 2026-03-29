@@ -4,10 +4,27 @@ import CollabCard from './CollabCard'
 
 const initialRequests = []
 
+
+/**
+ * CollabRequests Component - Parent component managing state and passing props
+ * 
+ * This component demonstrates:
+ * - STATE management with useState hook
+ * - PROPS passing to child components (CollabForm, CollabCard)
+ * - PROPS callbacks passed to children
+ * - Props filtering before passing filtered data to children
+ */
 export default function CollabRequests() {
+  // STATE: Maintains array of collaboration requests
   const [requests, setRequests] = useState(initialRequests)
+  
+  // STATE: Maintains search filter text
   const [filter, setFilter] = useState('')
 
+  /**
+   * Memoized filtered requests - Preparations for props
+   * Filters the requests before passing them as props to CollabCard components
+   */
   const filteredRequests = useMemo(() => {
     if (!filter.trim()) return requests
     const q = filter.toLowerCase()
@@ -16,11 +33,21 @@ export default function CollabRequests() {
     )
   }, [requests, filter])
 
+  /**
+   * Handler for adding new request
+   * PROPS CALLBACK: This function is passed as props.onSubmit to CollabForm
+   * @param {Object} req - Request object received via props callback from CollabForm
+   */
   const addRequest = (req) => {
     const nextId = requests.length ? Math.max(...requests.map((r) => r.id)) + 1 : 1
     setRequests((prev) => [...prev, { ...req, id: nextId }])
   }
 
+  /**
+   * Handler for deleting request
+   * PROPS CALLBACK: This function is passed as props.onDelete to CollabCard
+   * @param {number} id - Request ID received via props callback from CollabCard
+   */
   const deleteRequest = (id) => {
     setRequests((prev) => prev.filter((r) => r.id !== id))
   }
@@ -40,12 +67,19 @@ export default function CollabRequests() {
       />
       <div className="collab-grid">
         <div className="collab-left">
+          {/* PROPS PASSING: Passing props.onSubmit callback to CollabForm child component */}
           <CollabForm onSubmit={addRequest} />
         </div>
         <div className="collab-right">
           {filteredRequests.length ? (
             filteredRequests.map((req) => (
-              <CollabCard key={req.id} request={req} onDelete={deleteRequest} />
+              /* PROPS PASSING: Each CollabCard receives props from parent */
+              /* Props: request object (data), onDelete callback (function) */
+              <CollabCard 
+                key={req.id} 
+                request={req} 
+                onDelete={deleteRequest} 
+              />
             ))
           ) : (
             <p>No collaboration requests yet. Add one!</p>

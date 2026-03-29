@@ -1,5 +1,21 @@
 import { useState } from 'react'
 
+/**
+ * FoodForm Component - Form for adding new food places
+ * 
+ * This component demonstrates:
+ * - PROPS receiving: Destructured props.addPlace callback from parent
+ * - PROPS callbacks: Calling props.addPlace to communicate with parent
+ * - Props pattern: Child passes data to parent via props callback function
+ * 
+ * PROPS RECEIVED:
+ * @param {Object} props - Props object from parent component
+ * @param {Function} props.addPlace - Props: Callback function to add new place to parent's state
+ * 
+ * @component
+ * @param {Object} props - Props object containing addPlace callback
+ * @returns {JSX.Element} Form for adding restaurant places
+ */
 function FoodForm({ addPlace }) {
   const [form, setForm] = useState({
     name: '',
@@ -31,6 +47,7 @@ function FoodForm({ addPlace }) {
       return
     }
 
+    // PROPS CALLBACK: Calling props.addPlace with form data object to update parent state
     addPlace({
       name: form.name,
       description: form.description,

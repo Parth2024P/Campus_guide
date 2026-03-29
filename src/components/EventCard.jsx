@@ -40,14 +40,23 @@ function getGradient(id) {
   return gradients[id % gradients.length];
 }
 
-export default function EventCard({ event, onDelete, variant = "normal" }) {
-  const icon = getCategoryIcon(event.name, event.conductedBy);
-  const gradient = getGradient(event.id % 8);
-  const today = new Date().toISOString().split("T")[0];
-  const isToday = event.date === today;
+/**
+ * EventCard Component - Display individual event with details
+ * 
+ * PROPS RECEIVED:
+ * @param {Object} props - Component props object
+ * @param {Object} props.event - Props: Event object with id, name, date, time, venue, conductedBy, description, participants
+ * @param {Function} props.onDelete - Props: Callback function to delete event
+ * @param {string} props.variant - Props: Card variant style
+ */
+export default function EventCard(props) {
+  const icon = getCategoryIcon(props.event.name, props.event.conductedBy)
+  const gradient = getGradient(props.event.id % 8)
+  const today = new Date().toISOString().split("T")[0]
+  const isToday = props.event.date === today
 
   return (
-    <div className={`event-card ${variant}`}>
+    <div className={`event-card ${props.variant || "normal"}`}>
       <div className="card-visual" style={{ background: gradient }}>
         <span className="card-big-icon">{icon}</span>
         {isToday && <span className="today-badge">Today</span>}
@@ -56,40 +65,42 @@ export default function EventCard({ event, onDelete, variant = "normal" }) {
 
       <div className="card-body">
         <div className="card-top">
-          <span className="card-org-badge">{event.conductedBy}</span>
-        </div>
-        <h3 className="card-title">{event.name}</h3>
-        {event.description && <p className="card-desc">{event.description}</p>}
+            <span className="card-org-badge">{props.event.conductedBy}</span>
+          </div>
+          
+          <h3 className="card-title">{props.event.name}</h3>
+          
+          {props.event.description && <p className="card-desc">{props.event.description}</p>}
 
-        <div className="card-meta">
-          <div className="meta-item">
-            <span></span>
-            <span>{formatDate(event.date)}</span>
+          <div className="card-meta">
+            <div className="meta-item">
+              <span></span>
+              <span>{formatDate(props.event.date)}</span>
+            </div>
+            <div className="meta-item">
+              <span></span>
+              <span>{props.event.time}</span>
+            </div>
+            <div className="meta-item">
+              <span></span>
+              <span>{props.event.venue}</span>
+            </div>
+            <div className="meta-item">
+              <span></span>
+              <span>{props.event.participants || 0} participants</span>
+            </div>
           </div>
-          <div className="meta-item">
-            <span></span>
-            <span>{event.time}</span>
-          </div>
-          <div className="meta-item">
-            <span></span>
-            <span>{event.venue}</span>
-          </div>
-          <div className="meta-item">
-            <span></span>
-            <span>{event.participants || 0} participants</span>
-          </div>
-        </div>
 
-        <div className="card-footer">
-          <div className="remaining-badge">
-            <span></span>
-            <span>Open</span>
+          <div className="card-footer">
+            <div className="remaining-badge">
+              <span></span>
+              <span>Open</span>
+            </div>
+            <button className="delete-btn" onClick={() => props.onDelete(props.event.id)}>
+              Delete
+            </button>
           </div>
-          <button className="delete-btn" onClick={() => onDelete(event.id)}>
-             Delete
-          </button>
         </div>
       </div>
-    </div>
-  );
-}
+    )
+  }

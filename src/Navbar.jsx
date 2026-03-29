@@ -22,6 +22,11 @@ function Navbar() {
             </NavLink>
           </li>
           <li className='nav_links'>
+            <NavLink to="/navigator" className={({ isActive }) => (isActive ? 'active' : '')}>
+              Navigator
+            </NavLink>
+          </li>
+          <li className='nav_links'>
             <NavLink to="/food" className={({ isActive }) => (isActive ? 'active' : '')}>
               Food
             </NavLink>
@@ -29,11 +34,6 @@ function Navbar() {
           <li className='nav_links'>
             <NavLink to="/collab" className={({ isActive }) => (isActive ? 'active' : '')}>
               Collab
-            </NavLink>
-          </li>
-          <li className='nav_links'>
-            <NavLink to="/contact" className={({ isActive }) => (isActive ? 'active' : '')}>
-              Contact
             </NavLink>
           </li>
         </ul>

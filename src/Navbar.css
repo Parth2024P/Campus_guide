@@ -33,8 +33,8 @@
 .navbar-links {
   list-style: none;
   display: flex;
-  gap: 0.5rem;
-  margin: 0;
+  gap: 0.4rem;
+  margin-left: 135px;
   padding: 0;
 }
 .nav_links {

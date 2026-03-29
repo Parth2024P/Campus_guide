@@ -13,7 +13,19 @@ const emptyForm = {
   eventPassword: "",
 };
 
+/**
+ * AddEventForm Component - Receives props callback from parent
+ * 
+ * PROPS RECEIVED:
+ * @param {Object} props - Component props object
+ * @param {Function} props.onAdd - Props callback function called when event is added
+ * 
+ * This component demonstrates:
+ * - Props destructuring: extracting props.onAdd from props object
+ * - Props callback usage: calling props.onAdd() to send data to parent component
+ */
 export default function AddEventForm({ onAdd }) {
+  // STATE: Form data is maintained locally in state
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [success, setSuccess] = useState(false);
@@ -46,6 +58,9 @@ export default function AddEventForm({ onAdd }) {
       setErrors(errs);
       return;
     }
+    
+    // PROPS CALLBACK: Calling props.onAdd callback with event data object
+    // This sends data from child component back to parent component via props callback
     onAdd({
       name: form.name,
       description: form.description,
@@ -55,6 +70,7 @@ export default function AddEventForm({ onAdd }) {
       venue: form.venue,
       conductedBy: form.conductedBy,
     });
+    
     setForm(emptyForm);
     setSuccess(true);
     setTimeout(() => setSuccess(false), 3000);
