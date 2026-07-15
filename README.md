@@ -1,16 +1,26 @@
-# React + Vite
+# Campus Guide 
+**A comprehensive web application designed to streamline campus navigation, centralize student resources, and enhance the university experience at VIT Chennai.**
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Campus Guide is a full-stack web platform built to solve the fragmentation of campus information. It provides students with a single, intuitive interface to locate facilities, track academic schedules, and stay updated on campus events.
 
-Currently, two official plugins are available:
+# Core Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+* **Interactive Campus Navigation:** Seamlessly locate academic blocks, hostels, cafeterias, and administrative offices with a responsive UI.
+* **Centralized Resource Hub:** A dedicated portal for quick access to course materials, academic calendars, and essential student services.
+* **Event & Club Directory:** Real-time updates on campus hackathons, technical symposiums, and cultural events.
+* **Responsive Design:** Optimized for both mobile and desktop viewing to ensure students can access critical information on the go.
 
-## React Compiler
+# Technical Stack
+* **Frontend:** React.js
+* **Backend:** Node.js, Express.js
+* **Database:** MySQL
+* **Styling:** CSS3 / Tailwind CSS (or specify your styling framework)
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+# Installation & Local Development
 
-## Expanding the ESLint configuration
+**Prerequisites:** Ensure you have Node.js and MySQL installed on your system.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/Parth2024P/campus-guide.git](https://github.com/Parth2024P/campus-guide.git)
+   cd campus-guide
